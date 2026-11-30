@@ -16,13 +16,13 @@ describe('App routing', () => {
       imports: [App],
       providers: [
         provideRouter([
-          ...routes,
           {
             path: 'future',
             component: FuturePage,
             title: 'Future',
             data: { description: 'Future page', image: 'forside', imageAlt: 'Forest' },
           },
+          ...routes,
         ]),
         { provide: TitleStrategy, useClass: SeoTitleStrategy },
       ],
@@ -112,6 +112,21 @@ describe('App routing', () => {
     window.innerHeight = 820;
     window.dispatchEvent(new Event('resize'));
     expect(page.style.getPropertyValue('--stable-vh')).toBe('7.5px');
+  });
+
+  it('renders a noindex not-found page for unknown URLs and clears noindex afterwards', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/findes-ikke');
+    await fixture.whenStable();
+
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('main h1')?.textContent).toContain('Her er stille');
+    expect(document.querySelector('meta[name=robots]')?.getAttribute('content')).toBe('noindex');
+
+    await router.navigateByUrl('/vision');
+    await fixture.whenStable();
+    expect(document.querySelector('meta[name=robots]')).toBeNull();
   });
 
   it('keeps the shared layout on future pages and navigates back to a landing section', async () => {

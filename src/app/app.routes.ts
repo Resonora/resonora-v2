@@ -85,4 +85,24 @@ export const routes: Routes = [
     },
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },
+  {
+    path: '404',
+    title: 'Siden findes ikke | Resonora',
+    data: {
+      description: 'Siden findes ikke. Gå tilbage til forsiden hos Resonora, og udforsk handpan og lyd.',
+      image: 'forside',
+      imageAlt: 'En lysende pyramide i en skov',
+    },
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
+  {
+    path: '**',
+    title: 'Siden findes ikke | Resonora',
+    data: {
+      description: 'Siden findes ikke. Gå tilbage til forsiden hos Resonora, og udforsk handpan og lyd.',
+      image: 'forside',
+      imageAlt: 'En lysende pyramide i en skov',
+    },
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
 ];
