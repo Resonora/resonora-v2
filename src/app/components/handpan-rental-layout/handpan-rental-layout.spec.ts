@@ -36,6 +36,7 @@ describe('HandpanRentalLayout', () => {
   it('displays the returned instruments and their manually maintained availability', async () => {
     const handpans: RentalHandpan[] = [
       { id: 1, name: 'Amara', scale: 'D Amara', description: 'En varm klang', image_url: null, is_available: true, next_available_date: null },
+      { id: 2, name: 'Testhandpan', scale: 'Testskala', description: 'Et testinstrument', image_url: null, is_available: false, next_available_date: '2027-01-15' },
     ];
     list.mockResolvedValue(handpans);
     fixture = TestBed.createComponent(HandpanRentalLayout);

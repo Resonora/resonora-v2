@@ -24,7 +24,7 @@ import { DomSanitizer } from '@angular/platform-browser';
       <p class="fallback">
         Kan du ikke se kalenderen?
         <a [href]="bookingUrl()" target="_blank" rel="noopener noreferrer">
-          Åbn booking på Cal.com <span aria-hidden="true">↗</span><span class="sr-only"> (åbner i en ny fane)</span>
+          Åbn booking på Cal.com <span class="arrow-up-right" aria-hidden="true"></span><span class="sr-only"> (åbner i en ny fane)</span>
         </a>
       </p>
     </dialog>
