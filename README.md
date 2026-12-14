@@ -10,6 +10,12 @@ landing-page components after `app-landing-hero` in `src/app/pages/landingpage/l
 Add future pages as lazy-loaded routes in `src/app/app.routes.ts`. Deployments using path-based
 routing must serve each prerendered route's `index.html` for direct page loads.
 
+### Handpan rental catalogue
+
+Manage the public `rental_handpans` catalogue in the Supabase dashboard. Availability is updated
+manually; `next_available_date` does not automatically change `is_available`. Only publishable
+keys belong in browser code—never use a secret or service-role key.
+
 ## Development server
 
 To start a local development server, run:

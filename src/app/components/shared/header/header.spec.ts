@@ -79,6 +79,7 @@ describe('Header', () => {
       '/handpan/for-nysgerrige',
       '/handpan/for-begynderen',
       '/handpan/for-dig-med-handpan',
+      '/handpan/udlejning',
     ]);
 
     dropdown.querySelector<HTMLAnchorElement>('a')!.focus();

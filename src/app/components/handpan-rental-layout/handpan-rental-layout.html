@@ -1,0 +1,85 @@
+<section class="hero" aria-labelledby="rental-title">
+  <img ngSrc="/handpan/handpan (4).jpg" fill priority alt="" />
+  <div class="hero-content">
+    <p class="eyebrow">Tag lyden med hjem</p>
+    <h1 id="rental-title">Lej en handpan</h1>
+    <p>
+      Giv dig selv tid til at udforske handpanens klang i dine egne omgivelser. Her kan du se
+      priserne og de instrumenter, jeg tilbyder til leje. Kontakt mig, så finder vi en aftale,
+      der passer til dig.
+    </p>
+    <a class="hero-link" href="/handpan/udlejning#rental-instruments">Se instrumenterne <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<section class="rental-content" aria-labelledby="prices-title">
+  <div class="section-heading">
+    <p class="eyebrow">Tid til fordybelse</p>
+    <h2 id="prices-title">Priser for leje</h2>
+    <p>Vælg den lejeperiode, der passer til dig. Kontakt mig for at aftale datoer.</p>
+  </div>
+
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>2 dage</h3>
+      <p class="price">500 <span>kr.</span></p>
+    </div>
+    <div class="price-card">
+      <h3>4 dage</h3>
+      <p class="price">750 <span>kr.</span></p>
+    </div>
+  </div>
+  <p class="deposit-note">Depositum: 2.000 kr. </p>
+
+  <section class="instruments" id="rental-instruments" aria-labelledby="instruments-title">
+    <div class="gold-divider" aria-hidden="true"><span></span></div>
+    <div class="section-heading">
+      <p class="eyebrow">Find din klang</p>
+      <h2 id="instruments-title">Handpans til leje</h2>
+      <p>Ledighed opdateres løbende. Kontakt mig for at aftale dine ønskede datoer.</p>
+    </div>
+
+    @switch (state()) {
+      @case ('loading') {
+        <p class="catalogue-message" role="status">Henter instrumenter...</p>
+      }
+      @case ('error') {
+        <p class="catalogue-message" role="status">
+          Instrumenterne kan ikke vises lige nu. <a routerLink="/kontakt">Kontakt mig</a> for at høre om mulighederne.
+        </p>
+      }
+      @case ('loaded') {
+        @if (handpans().length === 0) {
+          <p class="catalogue-message">
+            Der er ingen instrumenter at vise lige nu. <a routerLink="/kontakt">Kontakt mig</a> for at høre mere.
+          </p>
+        } @else {
+          <div class="instrument-grid">
+            @for (handpan of handpans(); track handpan.id) {
+              <article class="instrument-card">
+                @if (handpan.image_url) {
+                  <div class="instrument-image">
+                    <img [ngSrc]="handpan.image_url" fill [alt]="'Handpan: ' + handpan.name" />
+                  </div>
+                }
+                <div class="instrument-body">
+                  <p class="eyebrow">{{ handpan.scale }}</p>
+                  <h3>{{ handpan.name }}</h3>
+                  <p>{{ handpan.description }}</p>
+                  @if (handpan.is_available) {
+                    <p class="availability">Ledig</p>
+                  } @else if (handpan.next_available_date) {
+                    <p class="availability">Forventes ledig {{ handpan.next_available_date | date:'dd.MM.yyyy' }}</p>
+                  } @else {
+                    <p class="availability">Ikke ledig lige nu</p>
+                  }
+                  <a class="contact-link" routerLink="/kontakt">Spørg om leje <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      }
+    }
+  </section>
+</section>

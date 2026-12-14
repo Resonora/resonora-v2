@@ -66,6 +66,16 @@ export const routes: Routes = [
       import('./pages/handpan-offer3/handpan-offer3').then((m) => m.HandpanOffer3),
   },
   {
+    path: 'handpan/udlejning',
+    title: 'Lej en handpan i Odense | Resonora',
+    data: {
+      description: 'Lej en handpan hos Resonora i Odense. Se priser og instrumenter, og kontakt mig for at aftale leje.',
+      image: 'handpan',
+      imageAlt: 'En handpan i landskabet ved solnedgang',
+    },
+    loadComponent: () => import('./pages/handpan-rental/handpan-rental').then((m) => m.HandpanRental),
+  },
+  {
     path: 'vision',
     title: 'Visionen bag Resonora | Handpan og lyd',
     data: {

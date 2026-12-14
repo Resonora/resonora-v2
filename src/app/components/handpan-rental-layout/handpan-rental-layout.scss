@@ -1,0 +1,211 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 150px 6% 70px;
+  color: var(--cream);
+  background: #10251c;
+}
+
+.hero img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #10251cf5, #10251cdd 45%, #10251c99);
+  content: '';
+}
+
+.hero-content {
+  max-width: 580px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1.05;
+}
+
+.hero-content > p:not(.eyebrow) {
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+.hero-link,
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  color: #10251c;
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-link:hover,
+.contact-link:hover {
+  background: var(--cream);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+.rental-content {
+  padding: 80px 6% 100px;
+  color: var(--cream);
+  background: #10251c;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 0 0 16px;
+  font-size: clamp(36px, 4vw, 52px);
+}
+
+.section-heading > p:last-child {
+  margin-bottom: 0;
+}
+
+.price-grid,
+.instrument-grid {
+  gap: 18px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  max-width: 640px;
+}
+
+.instrument-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.price-card,
+.instrument-card {
+  border: 1px solid #bd986a80;
+  background: #ffffff08;
+}
+
+.instrument-card {
+  flex: 1 1 300px;
+  max-width: 338px;
+  min-width: 0;
+}
+
+.price-card {
+  padding: 26px;
+  text-align: center;
+}
+
+.price-card h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.price {
+  margin: 14px 0 0;
+  font-family: 'Italiana', Georgia, serif;
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.price span {
+  font-size: 20px;
+}
+
+.deposit-note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  text-align: center;
+}
+
+.instruments {
+  padding-top: 70px;
+  scroll-margin-top: 100px;
+}
+
+.instruments .gold-divider {
+  margin: 0 auto 60px;
+}
+
+.instrument-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.instrument-image img {
+  object-fit: cover;
+}
+
+.instrument-body {
+  padding: 26px;
+}
+
+.instrument-body h3 {
+  margin: 0 0 12px;
+  font-size: 32px;
+}
+
+.instrument-body > p:not(.eyebrow) {
+  line-height: 1.6;
+}
+
+.availability {
+  font-weight: 600;
+}
+
+.catalogue-message {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.catalogue-message a {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 120px 6% 56px;
+  }
+
+  .rental-content {
+    padding: 64px 6% 80px;
+  }
+
+  .instruments {
+    padding-top: 72px;
+  }
+}
