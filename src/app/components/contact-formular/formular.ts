@@ -14,9 +14,8 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 })
 export class Formular {
   protected readonly topics = [
-    'Dit første møde med handpanen',
-    'Find dine egne melodier',
-    'Rådgivning før køb af handpan',
+    'Undervisning i handpan',
+    'Leje af handpan',
     'Andet',
   ];
 

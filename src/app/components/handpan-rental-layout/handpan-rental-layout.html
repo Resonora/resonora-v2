@@ -4,11 +4,13 @@
     <p class="eyebrow">Tag lyden med hjem</p>
     <h1 id="rental-title">Lej en handpan</h1>
     <p>
-      Giv dig selv tid til at udforske handpanens klang i dine egne omgivelser. Her kan du se
-      priserne og de instrumenter, jeg tilbyder til leje. Kontakt mig, så finder vi en aftale,
-      der passer til dig.
+      Har du brug for at dykke helt ned i en handpan? Jeg tilbyder løbende udlejning af smukke
+      handpans, så du kan blive helt klar på, om handpanen er noget for dig. Se hvilke modeller der
+      er tilgængelige nedenfor og kontakt mig for at aftale leje.
     </p>
-    <a class="hero-link" href="/handpan/udlejning#rental-instruments">Se instrumenterne <span aria-hidden="true">↓</span></a>
+    <a class="hero-link" href="/handpan/udlejning#rental-instruments"
+      >Se instrumenterne <span aria-hidden="true">↓</span></a
+    >
   </div>
 </section>
 
@@ -16,7 +18,6 @@
   <div class="section-heading">
     <p class="eyebrow">Tid til fordybelse</p>
     <h2 id="prices-title">Priser for leje</h2>
-    <p>Vælg den lejeperiode, der passer til dig. Kontakt mig for at aftale datoer.</p>
   </div>
 
   <div class="price-grid">
@@ -29,14 +30,18 @@
       <p class="price">750 <span>kr.</span></p>
     </div>
   </div>
-  <p class="deposit-note">Depositum: 2.000 kr. </p>
+  <p class="deposit-note">
+    Ønsker du leje i længere tid? Kontakt mig for flere priser.<br>
+    Bemærk at der tages et depositum på 2.000 kr., som selvfølgelig refunderes, hvis handpanen returneres i samme
+    stand som ved modtagelsen.
+  </p>
 
   <section class="instruments" id="rental-instruments" aria-labelledby="instruments-title">
     <div class="gold-divider" aria-hidden="true"><span></span></div>
     <div class="section-heading">
       <p class="eyebrow">Find din klang</p>
       <h2 id="instruments-title">Handpans til leje</h2>
-      <p>Ledighed opdateres løbende. Kontakt mig for at aftale dine ønskede datoer.</p>
+      <p>Ledighed opdateres løbende.</p>
     </div>
 
     @switch (state()) {
@@ -45,13 +50,15 @@
       }
       @case ('error') {
         <p class="catalogue-message" role="status">
-          Instrumenterne kan ikke vises lige nu. <a routerLink="/kontakt">Kontakt mig</a> for at høre om mulighederne.
+          Instrumenterne kan ikke vises lige nu. <a routerLink="/kontakt">Kontakt mig</a> for at
+          høre om mulighederne.
         </p>
       }
       @case ('loaded') {
         @if (handpans().length === 0) {
           <p class="catalogue-message">
-            Der er ingen instrumenter at vise lige nu. <a routerLink="/kontakt">Kontakt mig</a> for at høre mere.
+            Der er ingen instrumenter at vise lige nu. <a routerLink="/kontakt">Kontakt mig</a> for
+            at høre mere.
           </p>
         } @else {
           <div class="instrument-grid">
@@ -69,11 +76,15 @@
                   @if (handpan.is_available) {
                     <p class="availability">Ledig</p>
                   } @else if (handpan.next_available_date) {
-                    <p class="availability">Forventes ledig {{ handpan.next_available_date | date:'dd.MM.yyyy' }}</p>
+                    <p class="availability">
+                      Forventes ledig {{ handpan.next_available_date | date: 'dd.MM.yyyy' }}
+                    </p>
                   } @else {
                     <p class="availability">Ikke ledig lige nu</p>
                   }
-                  <a class="contact-link" routerLink="/kontakt">Spørg om leje <span aria-hidden="true">↗</span></a>
+                  <a class="contact-link" routerLink="/kontakt"
+                    >Forespørg leje<span aria-hidden="true">↗</span></a
+                  >
                 </div>
               </article>
             }
