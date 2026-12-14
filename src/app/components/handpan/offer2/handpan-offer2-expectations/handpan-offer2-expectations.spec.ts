@@ -28,4 +28,10 @@ describe('HandpanOffer2Expectations', () => {
     expect(root.querySelector('.booking-card')?.textContent).toContain('Decemberpris');
     expect(root.querySelector('.price')?.textContent).toBe('550,-');
   });
+
+  it('links to the 90-minute booking', () => {
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelector('.booking-link')?.getAttribute('href')).toBe('https://cal.com/resonora/90min');
+  });
 });

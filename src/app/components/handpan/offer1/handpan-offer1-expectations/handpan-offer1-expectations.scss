@@ -130,29 +130,6 @@
   line-height: 1;
 }
 
-.booking-link {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  color: #10251c;
-  background: var(--gold);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.booking-link:hover {
-  background: var(--cream);
-}
-
-.booking-link:focus-visible {
-  outline: 2px solid var(--cream);
-  outline-offset: 4px;
-}
-
 .practical-info {
   margin: 30px 8px 0;
   padding-top: 20px;

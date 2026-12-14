@@ -24,9 +24,9 @@ export const routes: Routes = [
   },
   {
     path: 'handpan',
-    title: 'Handpan for begyndere | Resonora',
+    title: 'Handpan-undervisning i Odense | Resonora',
     data: {
-      description: 'Prøv handpan eller lær at spille. Find en session for nysgerrige, begyndere eller dig med din egen handpan.',
+      description: 'Prøv handpan eller få undervisning i Odense V hos Resonora. Sessioner for begyndere og handpan-ejere – jeg kommer også gerne til dig.',
       image: 'handpan',
       imageAlt: 'En handpan i landskabet ved solnedgang',
     },
@@ -34,9 +34,9 @@ export const routes: Routes = [
   },
   {
     path: 'handpan/for-nysgerrige',
-    title: 'Prøv handpan | Resonora',
+    title: 'Prøv handpan i Odense | Resonora',
     data: {
-      description: 'Oplev din første handpan i en rolig introduktion. Prøv to instrumenter, lær grundlæggende teknik og få råd om køb.',
+      description: 'Oplev din første handpan i Odense V. Prøv to instrumenter, lær grundteknik, og få råd om køb. Jeg kommer også gerne til dig.',
       image: 'for-nysgerrige',
       imageAlt: 'Nærbillede af en handpan med vanddråber',
     },
@@ -45,9 +45,9 @@ export const routes: Routes = [
   },
   {
     path: 'handpan/for-begynderen',
-    title: 'Lær at spille handpan | Resonora',
+    title: 'Lær at spille handpan i Odense | Resonora',
     data: {
-      description: 'Dyk ned i handpanens klang, og lær dine første meditative spillemønstre i en session for begyndere.',
+      description: 'Lær dine første meditative spillemønstre i Odense V. Handpan-undervisning for begyndere – med mulighed for besøg hos dig.',
       image: 'for-begynderen',
       imageAlt: 'Håndtegnet oversigt over en handpans tonefelter',
     },
@@ -56,9 +56,9 @@ export const routes: Routes = [
   },
   {
     path: 'handpan/for-dig-med-handpan',
-    title: 'Undervisning med din handpan | Resonora',
+    title: 'Handpan-session i Odense | Resonora',
     data: {
-      description: 'Få hjælp til at forstå din egen handpan og finde meditative spillemønstre, der passer til dig og dit instrument.',
+      description: 'Få hjælp til at forstå din egen handpan i Odense V, og find spillemønstre, der passer til dig. Jeg kommer også gerne til dig.',
       image: 'egen-handpan',
       imageAlt: 'En handpan på en træstub i skoven',
     },

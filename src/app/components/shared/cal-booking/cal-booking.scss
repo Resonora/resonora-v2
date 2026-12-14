@@ -1,0 +1,111 @@
+.booking-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  color: #10251c;
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.booking-link:hover {
+  background: var(--cream);
+}
+
+.booking-link:focus-visible,
+button:focus-visible,
+.fallback a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+dialog {
+  width: min(960px, calc(100% - 32px));
+  height: min(850px, calc(100vh - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
+  padding: 0;
+  border: 1px solid var(--gold);
+  background: var(--pine);
+  color: var(--cream);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  background: #07130fd9;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.dialog-header p {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.close-button {
+  padding: 10px;
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  background: transparent;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  color: var(--pine);
+  background: var(--cream);
+}
+
+iframe {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #111;
+}
+
+.fallback {
+  margin: 0;
+  padding: 12px 24px;
+  font-size: 13px;
+}
+
+.fallback a {
+  color: var(--cream);
+  text-decoration: underline;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

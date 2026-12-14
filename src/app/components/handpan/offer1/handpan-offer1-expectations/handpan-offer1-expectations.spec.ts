@@ -29,7 +29,7 @@ describe('HandpanOffer1Expectations', () => {
     expect(root.querySelector('.price')?.textContent).toBe('295,-');
   });
 
-  it('shows session details and links to the contact page for booking', () => {
+  it('shows session details and links to the 45-minute booking', () => {
     const root = fixture.nativeElement as HTMLElement;
 
     expect(root.querySelector('.audience-list')?.children.length).toBe(4);
@@ -39,6 +39,6 @@ describe('HandpanOffer1Expectations', () => {
       'passe på din handpan',
     );
     expect(root.querySelector('.price')?.textContent).toContain('295,-');
-    expect(root.querySelector('.booking-link')?.getAttribute('href')).toBe('/kontakt');
+    expect(root.querySelector('.booking-link')?.getAttribute('href')).toBe('https://cal.com/resonora/45min');
   });
 });
